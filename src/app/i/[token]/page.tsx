@@ -18,8 +18,8 @@ interface InvitationPageProps {
 const { short } = wedding.couple;
 
 export const metadata: Metadata = {
-  title: `${short.bride.bn} ও ${short.groom.bn} · শুভ বিবাহ`,
-  description: `${short.bride.en} & ${short.groom.en} — Wedding Invitation`,
+  title: `${short.groom.bn} ও ${short.bride.bn} · শুভ বিবাহ`,
+  description: `${short.groom.en} & ${short.bride.en} — Wedding Invitation`,
   robots: { index: false, follow: false },
 };
 

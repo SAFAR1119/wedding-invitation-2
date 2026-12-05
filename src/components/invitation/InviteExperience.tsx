@@ -119,7 +119,7 @@ export default function InviteExperience({ token, guestName, salutation, events,
           <p className="tap-hint">{t("tapCouple")}</p>
 
           <h1 className="hero-names script">
-            {names.bride} <span className="amp">{amp}</span> {names.groom}
+            {names.groom} <span className="amp">{amp}</span> {names.bride}
           </h1>
           <p className="hero-sub">
             {t("biyeTitle")} · {formatDate(mainEvent.startAt, lang)}
@@ -199,7 +199,7 @@ export default function InviteExperience({ token, guestName, salutation, events,
                 target={mainEvent.startAt}
                 lastEventDate={lastEvent.dateISO}
                 monogram={couple.monogram[lang]}
-                footer={`${t("biyeTitle")} · ${names.bride} ${amp} ${names.groom}`}
+                footer={`${t("biyeTitle")} · ${names.groom} ${amp} ${names.bride}`}
                 contacts={wedding.contacts}
               />
             </div>

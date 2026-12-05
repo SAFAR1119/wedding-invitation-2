@@ -52,7 +52,7 @@ export const wedding = {
     },
 
     /** Monogram on the envelope seal. */
-    monogram: { bn: "ম ♥ শ", en: "M ♥ S" },
+    monogram: { bn: "শ ♥ ম", en: "S ♥ M" },
 
     brideFull: { bn: "মাহবুবা ফিরোজ", en: "Mahbuba Firoz" },
     groomFull: { bn: "মোহাম্মদ শাহ জাহান", en: "Mohammed Shah Jahan" },
@@ -81,14 +81,14 @@ export const wedding = {
 
   /** Who is sending the invitation. Controls the order on the card. */
   host: {
-    side: "bride" as "bride" | "groom",
+    side: "groom" as "bride" | "groom",
     line: {
-      bn: "আমাদের কন্যার শুভ বিবাহ অনুষ্ঠানে আপনাকে সপরিবারে উপস্থিত থেকে নবদম্পতিকে দোয়া ও আশীর্বাদ করার জন্য বিনীত অনুরোধ জানাচ্ছি।",
-      en: "We humbly request the pleasure of your company, along with your family, at the wedding of our daughter, to bless the newlyweds.",
+      bn: "আমাদের পুত্রের শুভ বিবাহ অনুষ্ঠানে আপনাকে সপরিবারে উপস্থিত থেকে নবদম্পতিকে দোয়া ও আশীর্বাদ করার জন্য বিনীত অনুরোধ জানাচ্ছি।",
+      en: "We humbly request the pleasure of your company, along with your family, at the wedding of our son, to bless the newlyweds.",
     },
     from: {
-      bn: "জনাব মোঃ ফিরোজ আহমেদ ও জনাবা সাহেদা আহমেদ এবং পরিবারবর্গ",
-      en: "Mr. MD Firoz Ahamed & Mrs. Saheda Ahamed and family",
+      bn: "জনাবা গুলতাজ বেগম এবং পরিবারবর্গের পক্ষ থেকে আন্তরিক শুভেচ্ছা ও সশ্রদ্ধ আমন্ত্রণ",
+      en: "With warm regards and a respectful invitation from Mrs. Gultaz Begum and family",
     },
   },
 
@@ -127,30 +127,6 @@ export const wedding = {
   },
 
   events: [
-    {
-      id: "mehendi",
-      section: "holud",
-      title: "Mehendi Evening",
-      bengaliTitle: "মেহেদি সন্ধ্যা",
-      date: `15 December ${EVENT_YEAR}`,
-      dateISO: `${EVENT_YEAR}-12-15`,
-      startAt: `${EVENT_YEAR}-12-15T16:00:00+06:00`,
-      endAt: `${EVENT_YEAR}-12-15T20:00:00+06:00`,
-      time: "4:00 PM – 8:00 PM",
-      venue: "Residence",
-      address:
-        "House No. 50, Road No. 03, B Block, Chandgaon Residential Area",
-      theme: "mehendi",
-      venueText: { bn: "নিজ বাসভবন", en: "Residence" },
-      addressText: {
-        bn: "বাসা নং ৫০, রোড নং ০৩, বি ব্লক, চান্দগাঁও আবাসিক এলাকা, চট্টগ্রাম",
-        en: "House 50, Road 03, B Block, Chandgaon R/A, Chattogram",
-      },
-      landmark: { bn: "", en: "" }, // TODO
-      parking: { bn: "", en: "" }, // TODO
-      dress: { bn: "", en: "" }, // TODO
-      mapQuery: "Chandgaon Residential Area B Block, Chattogram",
-    },
     {
       id: "holud",
       section: "holud",
