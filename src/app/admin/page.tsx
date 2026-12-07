@@ -247,7 +247,6 @@ export default async function AdminDashboard({
                   type="text"
                   placeholder="e.g. Ariyan and his family"
                   maxLength={120}
-                  required
                 />
 
                 <small>
@@ -268,6 +267,22 @@ export default async function AdminDashboard({
                   maxLength={40}
                   placeholder="প্রিয়"
                 />
+
+                <div className="admin-form-field">
+                 <label htmlFor="without_name">
+                   <input
+                     id="without_name"
+                     name="without_name"
+                     type="checkbox"
+                     value="true"
+                   />
+                   Create invitation without guest name
+                 </label>
+
+                <small>
+                  Create a general invitation link that can be shared with anyone.
+               </small>
+              </div>
 
                 <small>
                   Bengali or English greeting.

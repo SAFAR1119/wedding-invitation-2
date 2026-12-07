@@ -19,7 +19,7 @@ import { wedding } from "@/data/wedding";
 export interface InvitationItem {
   id: string;
   token: string;
-  guest_name: string;
+  guest_name: string | null;
   salutation: string;
   event_ids: string[];
   created_at: string;
@@ -159,12 +159,13 @@ export default function InvitationList({
                 </div>
 
                 <div className="invitation-guest-info">
-                  <h3>{invitation.guest_name}</h3>
+                  <h3>{invitation.guest_name || "General Invitation"}</h3>
 
-                  <p>
-                    {invitation.salutation}{" "}
-                    {invitation.guest_name}
-                  </p>
+                  {invitation.guest_name && invitation.guest_name.trim() !== "" && (
+                   <p>
+                     {invitation.salutation || "প্রিয়"} {invitation.guest_name}
+                   </p>
+                  )}
 
                   <div className="invitation-guest-date">
                     <Link2 size={12} />

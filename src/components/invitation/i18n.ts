@@ -2,7 +2,7 @@ import type { Lang } from "@/data/wedding";
 
 const strings = {
   // ---- opening / hero ----
-  specially: { bn: "বিশেষভাবে আমন্ত্রিত", en: "Specially invited" },
+  specially: { bn: "আপনাকে বিশেষভাবে আমন্ত্রিত", en: "Specially invited" },
   bismillah: { bn: "বিসমিল্লাহির রাহমানির রাহিম", en: "Bismillahir Rahmanir Rahim" },
   grace: { bn: "মহান আল্লাহর অশেষ রহমতে", en: "By the infinite grace of Allah" },
   biyeTitle: { bn: "শুভ বিবাহ", en: "The Wedding" },

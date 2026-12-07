@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -23,7 +24,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function InvitationPage({ params }: InvitationPageProps) {
+export default async function InvitationPage({
+  params,
+}: InvitationPageProps) {
   const { token } = await params;
 
   // Validate guest token.
@@ -48,9 +51,32 @@ export default async function InvitationPage({ params }: InvitationPageProps) {
     notFound();
   }
 
+  // Normalize guest name.
+  // Handles actual NULL, empty strings and literal "null".
+  const rawGuestName = invitation.guest_name;
+
+  const guestName =
+    typeof rawGuestName === "string" &&
+    rawGuestName.trim() !== "" &&
+    rawGuestName.trim().toLowerCase() !== "null"
+      ? rawGuestName.trim()
+      : "";
+
+  // Only show the salutation when a real guest name exists.
+  const salutation = guestName
+    ? (
+        typeof invitation.salutation === "string" &&
+        invitation.salutation.trim()
+          ? invitation.salutation.trim()
+          : "প্রিয়"
+      )
+    : "";
+
   // Only the events selected by the admin, in schedule order.
   const storedEventIds = Array.isArray(invitation.event_ids)
-    ? invitation.event_ids.filter((id): id is string => typeof id === "string")
+    ? invitation.event_ids.filter(
+        (id): id is string => typeof id === "string"
+      )
     : [];
 
   const selectedEvents = wedding.events
@@ -63,6 +89,7 @@ export default async function InvitationPage({ params }: InvitationPageProps) {
 
   // Previous RSVP answers (if the rsvps table exists yet).
   const rsvps: Record<string, boolean> = {};
+
   const { data: rsvpRows, error: rsvpError } = await supabase
     .from("rsvps")
     .select("event_id, attending")
@@ -79,8 +106,8 @@ export default async function InvitationPage({ params }: InvitationPageProps) {
   return (
     <InviteExperience
       token={token}
-      guestName={invitation.guest_name}
-      salutation={invitation.salutation ?? ""}
+      guestName={guestName}
+      salutation={salutation}
       events={selectedEvents}
       rsvps={rsvps}
     />

@@ -30,12 +30,22 @@ export async function createInvitation(formData: FormData) {
   const guestName = formData.get("guest_name");
   const salutation = formData.get("salutation");
 
-  if (
-    typeof guestName !== "string" ||
-    !guestName.trim() ||
-    guestName.trim().length > 120
-  ) {
-    redirect("/admin?error=guest_name");
+  // Check whether this is a general invitation without a guest name.
+  const withoutName = formData.get("without_name") === "true";
+
+  let safeGuestName: string | null = null;
+
+  // Guest name is mandatory only for personalized invitations.
+  if (!withoutName) {
+    if (
+      typeof guestName !== "string" ||
+      !guestName.trim() ||
+      guestName.trim().length > 120
+    ) {
+      redirect("/admin?error=guest_name");
+    }
+
+    safeGuestName = guestName.trim();
   }
 
   const safeSalutation =
@@ -58,14 +68,14 @@ export async function createInvitation(formData: FormData) {
     redirect("/admin?error=events");
   }
 
-  // Letters and digits only, so the link survives being shared in chat apps.
+  // Generate a unique token for every invitation.
   const token = generateInvitationToken();
 
   const { error } = await supabase
     .from("invitations")
     .insert({
       token,
-      guest_name: guestName.trim(),
+      guest_name: safeGuestName,
       salutation: safeSalutation,
       event_ids: eventIds,
       created_by: userId,
