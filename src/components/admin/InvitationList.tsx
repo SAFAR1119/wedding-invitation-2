@@ -30,10 +30,24 @@ interface InvitationListProps {
   baseUrl: string;
 }
 
+// Normalize guest names and ignore empty values or literal "null".
+function getGuestName(value: string | null): string | null {
+  if (typeof value !== "string") {
+    return null;
+  }
+
+  const name = value.trim();
+
+  if (!name || name.toLowerCase() === "null") {
+    return null;
+  }
+
+  return name;
+}
+
 /**
- * Copy text on as many phones as possible. The Clipboard API is missing or
- * blocked in many in-app browsers (WhatsApp, Messenger, Facebook) and older
- * Android WebViews, so fall back to a hidden textarea + execCommand.
+ * Copy text on as many phones as possible.
+ * Falls back to a hidden textarea when Clipboard API is unavailable.
  */
 async function copyText(text: string) {
   if (navigator.clipboard?.writeText && window.isSecureContext) {
@@ -48,9 +62,10 @@ async function copyText(text: string) {
   const textarea = document.createElement("textarea");
   textarea.value = text;
   textarea.setAttribute("readonly", "");
-  // Keep it off-screen; 16px stops iOS from zooming in on focus.
+
   textarea.style.cssText =
     "position:fixed;top:0;left:-9999px;opacity:0;font-size:16px;";
+
   document.body.appendChild(textarea);
 
   try {
@@ -79,11 +94,14 @@ export default function InvitationList({
 
     if (!value) return invitations;
 
-    return invitations.filter((item) =>
-      `${item.guest_name} ${item.token}`
+    return invitations.filter((item) => {
+      const guestName =
+        getGuestName(item.guest_name) || "General Invitation";
+
+      return `${guestName} ${item.token}`
         .toLowerCase()
-        .includes(value)
-    );
+        .includes(value);
+    });
   }, [invitations, search]);
 
   async function copyInvitationLink(token: string) {
@@ -113,8 +131,8 @@ export default function InvitationList({
         <div>
           <h2>Guest Invitations</h2>
           <p>
-            Manage guests, view their event access and share
-            personalized invitation links.
+            Manage invitations, view event access and share
+            personalized or general invitation links.
           </p>
         </div>
 
@@ -144,6 +162,11 @@ export default function InvitationList({
             const invitationUrl =
               `${baseUrl}/i/${invitation.token}`;
 
+            // Safely identify personalized or general invitations.
+            const guestName = getGuestName(
+              invitation.guest_name
+            );
+
             const selectedEvents = wedding.events.filter(
               (event) =>
                 invitation.event_ids?.includes(event.id)
@@ -159,16 +182,26 @@ export default function InvitationList({
                 </div>
 
                 <div className="invitation-guest-info">
-                  <h3>{invitation.guest_name || "General Invitation"}</h3>
+                  <h3>
+                    {guestName || "General Invitation"}
+                  </h3>
 
-                  {invitation.guest_name && invitation.guest_name.trim() !== "" && (
-                   <p>
-                     {invitation.salutation || "প্রিয়"} {invitation.guest_name}
-                   </p>
+                  {guestName && (
+                    <p>
+                      {invitation.salutation || "প্রিয়"}{" "}
+                      {guestName}
+                    </p>
+                  )}
+
+                  {!guestName && (
+                    <p>
+                      General invitation · No guest name
+                    </p>
                   )}
 
                   <div className="invitation-guest-date">
                     <Link2 size={12} />
+
                     <span>
                       /i/{invitation.token.slice(0, 12)}...
                     </span>
@@ -221,7 +254,9 @@ export default function InvitationList({
                     onSubmit={(event) => {
                       if (
                         !window.confirm(
-                          `Delete the invitation for ${invitation.guest_name}?`
+                          `Delete the invitation for ${
+                            guestName || "General Invitation"
+                          }?`
                         )
                       ) {
                         event.preventDefault();
@@ -262,7 +297,7 @@ export default function InvitationList({
           <p>
             {search
               ? "Try searching with another guest name."
-              : "Create your first personalized guest invitation above."}
+              : "Create your first guest or general invitation above."}
           </p>
         </div>
       )}

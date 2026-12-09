@@ -34,7 +34,29 @@ export default function InviteExperience({ token, guestName, salutation, events,
 
   const names = { bride: couple.short.bride[lang], groom: couple.short.groom[lang] };
   const amp = lang === "bn" ? "ও" : "&";
-  const guestLine = `${salutation ? `${salutation} ` : ""}${guestName}`;
+  // Normalize guest name and ignore null or empty values.
+const safeGuestName =
+  typeof guestName === "string" &&
+  guestName.trim() !== "" &&
+  guestName.trim().toLowerCase() !== "null"
+    ? guestName.trim()
+    : "";
+
+const safeSalutation = safeGuestName
+  ? typeof salutation === "string" &&
+    salutation.trim() !== "" &&
+    salutation.trim().toLowerCase() !== "null"
+    ? salutation.trim()
+    : ""
+  : "";
+
+const guestLine = [safeSalutation, safeGuestName]
+  .filter(Boolean)
+  .join(" ");
+
+// Use the greeting from wedding.ts for Bengali.
+const invitationGreeting =
+  lang === "bn" ? wedding.invitation.greeting : t("specially");
 
   // Countdown and hero date use the main wedding if invited, otherwise the first event.
   const mainEvent = events.find((e) => e.id === "wedding") ?? events.find((e) => e.section === "biye") ?? events[0];
@@ -106,16 +128,25 @@ export default function InviteExperience({ token, guestName, salutation, events,
         {/* ============================ OPENING ============================ */}
         <section className={`hero${opened ? " opened" : ""}`}>
           <Toran swing={opened} />
-          <Kolka className="hero-kolka k-l" />
-          <Kolka className="hero-kolka k-r" />
+<Kolka className="hero-kolka k-l" />
+<Kolka className="hero-kolka k-r" />
 
-          <p className="eyebrow">{t("bismillah")}</p>
-          <p className="invited">
-            <span>{t("specially")}</span>
-            <strong className="script">{guestLine}</strong>
-          </p>
+<p className="eyebrow">
+  {lang === "bn"
+    ? "বিসমিল্লাহির রাহমানির রাহিম"
+    : "Bismillahir Rahmanir Rahim"}
+</p>
 
-          <Couple t={t} names={names} layer={layer} />
+{/* SINGLE INVITATION GREETING */}
+<p className="invited">
+  <span>{invitationGreeting}</span>
+
+  {guestLine && (
+    <strong className="script">{guestLine}</strong>
+  )}
+</p>
+
+<Couple t={t} names={names} layer={layer} />
           <p className="tap-hint">{t("tapCouple")}</p>
 
           <h1 className="hero-names script">

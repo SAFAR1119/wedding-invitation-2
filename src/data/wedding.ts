@@ -121,7 +121,7 @@ export const wedding = {
   invitation: {
     title: "Wedding Invitation",
     subtitle: "Together with their families",
-    greeting: "আপনাকে বিশেষভাবে আমন্ত্রিত",
+    greeting: "সাদর আমন্ত্রণ",
     message:
       "With joyful hearts, we invite you to celebrate our new beginning.",
   },
